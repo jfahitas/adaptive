@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Challenge: Adaptive or Technical</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 30%, #2a1025 70%, #1a0a1a 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(80, 0, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(128, 0, 128, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(0, 100, 200, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .header {
+            background: rgba(80, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(80, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 300;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(80, 0, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .progress-container {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #500000, #ff6b6b, #500000);
+            width: 0%;
+            transition: width 1s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(80, 0, 0, 0.8);
+        }
+
+        .progress-text {
+            position: absolute;
+            right: 30px;
+            top: -35px;
+            font-size: 12px;
+            color: #ffffff;
+            font-weight: 300;
+            opacity: 0.7;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
+        .module-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 15px 30px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 400;
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+            font-size: 14px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(80, 0, 0, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item:hover {
+            color: #ffffff;
+            border-color: rgba(80, 0, 0, 0.6);
+            box-shadow: 0 8px 32px rgba(80, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(80, 0, 0, 0.3), rgba(255, 107, 107, 0.2));
+            border-color: rgba(80, 0, 0, 0.8);
+            box-shadow: 0 8px 32px rgba(80, 0, 0, 0.4);
+        }
+
+        .nav-item.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .intro-title {
+            font-size: 42px;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .instructions-card {
+            background: rgba(255, 193, 7, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            position: relative;
+        }
+
+        .instructions-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffc107, #f39c12);
+        }
+
+        .instructions-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffc107;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .instructions-title::before {
+            content: '📋';
+            margin-right: 0.75rem;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .scenario-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scenario-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(80, 0, 0, 0.1), rgba(255, 107, 107, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .scenario-card:hover::before {
+            opacity: 1;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(80, 0, 0, 0.4);
+            box-shadow: 
+                0 20px 60px rgba(80, 0, 0, 0.3),
+                0 0 0 1px rgba(80, 0, 0, 0.2);
+        }
+
+        .scenario-card.completed {
+            border-color: #27ae60;
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(46, 204, 113, 0.05));
+        }
+
+        .scenario-card.completed::before {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.2), rgba(46, 204, 113, 0.1));
+            opacity: 1;
+        }
+
+        .scenario-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(80, 0, 0, 0.5));
+        }
+
+        .scenario-title {
+            font-size: 22px;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .scenario-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .scenario-start-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 8px 32px rgba(39, 174, 96, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .scenario-start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(39, 174, 96, 0.6);
+        }
+
+        .completed-badge {
+            background: #27ae60;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .concept-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #500000, #ff6b6b);
+        }
+
+        .concept-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .concept-title {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .concept-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .highlight-panel {
+            background: rgba(39, 174, 96, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(39, 174, 96, 0.2);
+            position: relative;
+        }
+
+        .highlight-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #27ae60, #2ecc71);
+        }
+
+        .warning-panel {
+            background: rgba(231, 76, 60, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            position: relative;
+        }
+
+        .warning-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #e74c3c, #c0392b);
+        }
+
+        .comparison-table {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: rgba(80, 0, 0, 0.3);
+            color: #ffffff;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .question-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-title::before {
+            content: '❓';
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .question-text {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .option-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(80, 0, 0, 0.2), rgba(255, 107, 107, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .option-item:hover::before {
+            opacity: 1;
+        }
+
+        .option-item:hover {
+            border-color: rgba(80, 0, 0, 0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(80, 0, 0, 0.3);
+        }
+
+        .option-item.selected {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.1);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.3);
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .option-title {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 18px;
+        }
+
+        .option-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .option-tag.technical {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .option-tag.adaptive {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .option-tag.mixed {
+            background: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+            border: 1px solid rgba(155, 89, 182, 0.3);
+        }
+
+        .option-description {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .pros, .cons {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .pros {
+            background: rgba(39, 174, 96, 0.1);
+            border-left: 3px solid #27ae60;
+        }
+
+        .pros h5 {
+            color: #27ae60;
+            margin-bottom: 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .cons {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 3px solid #e74c3c;
+        }
+
+        .cons h5 {
+            color: #e74c3c;
+            margin-bottom: 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .click-hint {
+            margin-top: 12px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        .feedback-container {
+            background: rgba(39, 174, 96, 0.1);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(39, 174, 96, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .feedback-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #27ae60, #2ecc71, #27ae60);
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-right: 1.5rem;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
+        }
+
+        .feedback-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .decision-path {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #500000;
+        }
+
+        .pattern-analysis {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pattern-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .pattern-icon {
+            margin-right: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        .pattern-bars {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pattern-bar {
+            flex: 1;
+        }
+
+        .pattern-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .pattern-bar-track {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .pattern-bar-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.8s ease;
+            position: relative;
+        }
+
+        .pattern-technical {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .pattern-adaptive {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .pattern-mixed {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+            font-size: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: width 0.4s ease, height 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            box-shadow: 0 8px 32px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .completion-panel {
+            background: rgba(39, 174, 96, 0.1);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(39, 174, 96, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .completion-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #27ae60, #2ecc71, #27ae60);
+        }
+
+        .completion-title {
+            font-size: 28px;
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .back-link:hover {
+            background: rgba(80, 0, 0, 0.1);
+            color: #ffffff;
+            transform: translateX(-4px);
+        }
+
+        .instruction-highlight {
+            background: rgba(255, 193, 7, 0.2);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-weight: 500;
+            color: #ffc107;
+            display: inline-block;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .scenario-grid,
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .pattern-bars {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .module-nav {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .nav-item {
+                padding: 12px 20px;
+                font-size: 13px;
+            }
+
+            .comparison-table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Leadership Challenge: Adaptive or Technical</h1>
+            <p>Navigate complex leadership challenges by distinguishing between technical and adaptive responses</p>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-text" id="progressText">0% Complete</div>
+        </div>
+
+        <div class="content">
+            <nav class="module-nav">
+                <button class="nav-item active" onclick="showScreen('intro')" id="introTab">Introduction</button>
+                <button class="nav-item disabled" onclick="showScreen('instructions')" id="instructionsTab">Instructions</button>
+                <button class="nav-item disabled" onclick="showScreen('scenarios')" id="scenariosTab">Scenarios</button>
+                <button class="nav-item disabled" onclick="showScreen('practice')" id="practiceTab">Practice</button>
+                <button class="nav-item disabled" onclick="showScreen('assessment')" id="assessmentTab">Assessment</button>
+            </nav>
+
+            <!-- Introduction Screen -->
+            <div id="intro" class="screen active">
+                <div class="intro-section">
+                    <h2 class="intro-title">Technical vs. Adaptive Leadership</h2>
+                    <p class="intro-text">
+                        Leadership challenges fall into two fundamental categories: technical problems with known solutions that experts can solve, 
+                        and adaptive challenges that require learning, discovery, and behavior change from the people with the problem. 
+                        Understanding this distinction is crucial for choosing the right leadership response.
+                    </p>
+                </div>
+
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <div class="concept-icon">🔧</div>
+                        <h3 class="concept-title">Technical Challenges</h3>
+                        <p class="concept-description">Clear problems with known solutions. Experts can diagnose and fix them using established procedures, protocols, and expertise.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-icon">🌱</div>
+                        <h3 class="concept-title">Adaptive Challenges</h3>
+                        <p class="concept-description">Complex problems requiring discovery, learning, and behavior change. Solutions must emerge through engagement and collective problem-solving.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-icon">⚖️</div>
+                        <h3 class="concept-title">Mixed Approach</h3>
+                        <p class="concept-description">Many situations benefit from combining technical fixes with adaptive processes, addressing immediate needs while building long-term capability.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-icon">🎯</div>
+                        <h3 class="concept-title">Context Sensitivity</h3>
+                        <p class="concept-description">The same situation may require different approaches depending on timing, stakeholder readiness, and organizational capacity for change.</p>
+                    </div>
+                </div>
+
+                <div class="warning-panel">
+                    <h4 style="color: #ff6b6b; margin-bottom: 15px;">⚠️ Why Leadership Approach Matters</h4>
+                    <p style="color: rgba(255,255,255,0.8);">The key to effective leadership lies in accurately diagnosing whether you're facing a technical challenge that requires expertise and authority, or an adaptive challenge that demands learning and behavioral change. Mismatching your approach to the challenge type often leads to frustration, wasted resources, and persistent problems that resurface over time.</p>
+                </div>
+
+                <div class="highlight-panel">
+                    <h3 style="color: #27ae60; margin-bottom: 20px; font-size: 22px;">🎯 Learning Objectives</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                        <div>
+                            <p style="margin-bottom: 12px; color: rgba(255,255,255,0.9);"><strong>• Challenge Recognition:</strong> Distinguish between technical and adaptive challenges</p>
+                            <p style="margin-bottom: 12px; color: rgba(255,255,255,0.9);"><strong>• Response Selection:</strong> Choose appropriate leadership responses based on challenge type</p>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 12px; color: rgba(255,255,255,0.9);"><strong>• Strategic Balance:</strong> Know when to combine technical and adaptive approaches</p>
+                            <p style="color: rgba(255,255,255,0.9);"><strong>• Leadership Flexibility:</strong> Adapt your style to match situational demands</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-panel">
+                    <h4 style="color: #ff6b6b; margin-bottom: 15px;">⚠️ Common Leadership Mistakes</h4>
+                    <p style="color: rgba(255,255,255,0.8);">Applying technical solutions to adaptive challenges creates compliance without commitment and fails to address root causes. Conversely, using adaptive processes for technical problems wastes time and resources when expertise and clear action are needed.</p>
+                </div>
+
+                <div class="action-buttons" style="justify-content: center; margin-top: 50px;">
+                    <button class="btn btn-primary" onclick="completeIntro()" style="font-size: 16px; padding: 18px 40px;">
+                        Continue to Instructions →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Instructions Screen -->
+            <div id="instructions" class="screen">
+                <div class="intro-section">
+                    <h2 class="intro-title">How to Use This Tool</h2>
+                </div>
+                
+                <div class="instructions-card">
+                    <h3 class="instructions-title">📋 How to Use This Tool</h3>
+                    <div style="color: #ffc107; line-height: 1.8;">
+                        <ol style="margin-left: 1.5rem;">
+                            <li style="margin-bottom: 0.5rem;"><strong>Choose a Scenario:</strong> Select from three leadership challenges representing different organizational contexts and complexities.</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>Analyze the Challenge:</strong> Work through targeted questions to assess the nature of the problem and its context.</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>Select Your Approach:</strong> Choose between Technical Response, Adaptive Leadership Response, or Mixed Approach.</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>Review Pros and Cons:</strong> See detailed advantages and disadvantages of each approach for the specific situation.</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>Track Your Pattern:</strong> Complete multiple scenarios to identify your natural leadership tendencies.</li>
+                            <li><strong>Apply Your Learning:</strong> Use insights to make more effective leadership decisions in real organizational challenges.</li>
+                        </ol>
+                        <p style="margin-top: 1rem; font-weight: 600;">💡 <strong>Key Insight:</strong> Most challenges contain both technical and adaptive elements. The skill is recognizing which approach to emphasize first!</p>
+                    </div>
+                </div>
+                
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3 style="color: #3498db; margin-bottom: 20px;">🔧 Technical Response Benefits</h3>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Speed:</strong> Quick resolution of clear problems</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Expertise:</strong> Leverages specialized knowledge effectively</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Clarity:</strong> Provides clear direction and standards</p>
+                        <p style="color: rgba(255,255,255,0.8);">• <strong>Efficiency:</strong> Minimizes resource waste on known solutions</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3 style="color: #27ae60; margin-bottom: 20px;">🌱 Adaptive Response Benefits</h3>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Learning:</strong> Builds organizational capacity for future challenges</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Engagement:</strong> Increases buy-in and commitment to solutions</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Innovation:</strong> Discovers creative solutions to complex problems</p>
+                        <p style="color: rgba(255,255,255,0.8);">• <strong>Sustainability:</strong> Creates lasting behavioral and systemic change</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3 style="color: #9b59b6; margin-bottom: 20px;">⚖️ Mixed Approach Benefits</h3>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Flexibility:</strong> Addresses immediate needs while building capacity</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Balance:</strong> Combines expertise with stakeholder engagement</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Phased Approach:</strong> Technical fixes enable adaptive learning</p>
+                        <p style="color: rgba(255,255,255,0.8);">• <strong>Risk Management:</strong> Reduces risk while fostering innovation</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3 style="color: #ffffff; margin-bottom: 20px;">🎯 Decision Framework</h3>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Assess Clarity:</strong> Is the problem and solution well-defined?</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Consider Urgency:</strong> What are the time pressures and stakes?</p>
+                        <p style="margin-bottom: 12px; color: rgba(255,255,255,0.8);">• <strong>Evaluate Capacity:</strong> Who has the expertise and authority?</p>
+                        <p style="color: rgba(255,255,255,0.8);">• <strong>Think Long-term:</strong> What learning and change is needed?</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-panel">
+                    <h3 style="color: #27ae60; margin-bottom: 20px;">💡 Key Success Strategies</h3>
+                    <p style="margin-bottom: 12px; color: rgba(255,255,255,0.9);">• <strong>Diagnose before prescribing:</strong> Understand whether you're dealing with technical or adaptive challenges</p>
+                    <p style="margin-bottom: 12px; color: rgba(255,255,255,0.9);">• <strong>Match response to challenge:</strong> Technical problems need expertise; adaptive challenges need engagement</p>
+                    <p style="margin-bottom: 12px; color: rgba(255,255,255,0.9);">• <strong>Consider timing:</strong> Sometimes technical fixes must precede adaptive work</p>
+                    <p style="color: rgba(255,255,255,0.9);">• <strong>Build capability:</strong> Look for opportunities to develop others even when applying technical solutions</p>
+                </div>
+                
+                <div class="action-buttons" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="completeInstructions()" style="font-size: 16px; padding: 18px 40px;">
+                        Ready to Start Scenarios →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scenarios Screen -->
+            <div id="scenarios" class="screen">
+                <div class="intro-section" style="margin-bottom: 40px;">
+                    <h2 class="intro-title">Choose Your Leadership Challenge</h2>
+                    <p id="scenarioInstructions" style="font-size: 18px; color: rgba(255,255,255,0.8); max-width: 900px; margin: 0 auto;">
+                        Select one of the three leadership scenarios below to analyze your approach. 
+                        Each scenario presents different challenges requiring careful consideration of technical vs. adaptive responses.
+                    </p>
+                </div>
+
+                <div class="scenario-grid">
+                    <div class="scenario-card" onclick="selectScenario('A')">
+                        <span class="scenario-icon">📦</span>
+                        <div class="scenario-title">Scenario 1: Supply Chain Crisis</div>
+                        <div class="scenario-description">
+                            You're overseeing a multi-agency field response effort. A key shipment of medical kits failed to arrive at its destination, causing frustration among staff about protocols and priorities.
+                        </div>
+                        <div class="scenario-start-btn">
+                            Start Analysis →
+                        </div>
+                        <span class="completed-badge" style="display: none;">Completed</span>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="selectScenario('B')">
+                        <span class="scenario-icon">🤝</span>
+                        <div class="scenario-title">Scenario 2: Working Group Decline</div>
+                        <div class="scenario-description">
+                            You've been coordinating a cross-agency working group that meets monthly. Attendance has dropped, meetings feel stale, and fewer members volunteer for tasks.
+                        </div>
+                        <div class="scenario-start-btn">
+                            Start Analysis →
+                        </div>
+                        <span class="completed-badge" style="display: none;">Completed</span>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="selectScenario('C')">
+                        <span class="scenario-icon">⚡</span>
+                        <div class="scenario-title">Scenario 3: Team Communication Breakdown</div>
+                        <div class="scenario-description">
+                            Your high-performing team has recently experienced conflicts over project priorities. Team members are avoiding each other, and productivity has declined significantly.
+                        </div>
+                        <div class="scenario-start-btn">
+                            Start Analysis →
+                        </div>
+                        <span class="completed-badge" style="display: none;">Completed</span>
+                    </div>
+                </div>
+
+                <!-- Scenario Detail Section -->
+                <div class="scenario-detail" id="scenarioDetail" style="display: none; margin-top: 50px;">
+                    <h2 id="scenarioTitle">Scenario Analysis</h2>
+                    
+                    <div class="concept-card" style="margin-bottom: 30px;">
+                        <h3 style="color: #ff6b6b; margin-bottom: 15px;">🎯 Challenge Context</h3>
+                        <p id="scenarioDescription" style="color: rgba(255,255,255,0.8); line-height: 1.6;"></p>
+                    </div>
+
+                    <div id="questionContainer" class="question-container">
+                        <h3 id="questionTitle" class="question-title"></h3>
+                        <p id="questionText" class="question-text"></p>
+                        
+                        <p class="instruction-highlight">
+                            👆 Click on your preferred leadership approach below:
+                        </p>
+                        
+                        <div id="optionsContainer" class="option-grid"></div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" onclick="backToScenarios()">← Back to Scenarios</button>
+                        <button class="btn btn-primary" onclick="showResults()" id="showResultsBtn" disabled>View Results →</button>
+                    </div>
+
+                    <div id="backSection" class="back-button" style="display: none;">
+                        <a href="#" id="backButton" class="back-link">← Try different approach</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Screen -->
+            <div id="practice" class="screen">
+                <div class="completion-panel">
+                    <h2 class="completion-title">Analysis Complete</h2>
+                    <p id="completionScenario" style="color: rgba(255,255,255,0.8); font-size: 1.2rem; margin-bottom: 2rem;"></p>
+                </div>
+
+                <div id="recommendationBox" class="feedback-container">
+                    <div class="feedback-header">
+                        <div id="recommendationIcon" class="feedback-icon"></div>
+                        <h3 id="recommendationTitle" class="feedback-title"></h3>
+                    </div>
+                    <p id="recommendationDescription" style="color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
+                    <div id="chosenApproachDetails"></div>
+                </div>
+
+                <div id="decisionPath" style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; color: #ffffff;">Your Selected Approach:</h3>
+                    <div id="pathContainer"></div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button id="newScenarioBtn" class="btn btn-primary" onclick="newScenario()">✨ Try Another Scenario</button>
+                    <button id="restartBtn" class="btn btn-secondary" onclick="restartScenario()">🔄 Restart This Scenario</button>
+                </div>
+            </div>
+
+            <!-- Assessment Screen -->
+            <div id="assessment" class="screen">
+                <div class="pattern-analysis">
+                    <h2 style="color: #ffffff; font-size: 28px; font-weight: 400; margin-bottom: 30px; text-align: center;">Leadership Approach Pattern Analysis</h2>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 25px;">
+                        <div style="text-align: center; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                            <div id="technicalPercent" style="font-size: 32px; font-weight: bold; color: #3498db;">0%</div>
+                            <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 8px;">Technical Approach</div>
+                        </div>
+                        
+                        <div style="text-align: center; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                            <div id="adaptivePercent" style="font-size: 32px; font-weight: bold; color: #27ae60;">0%</div>
+                            <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 8px;">Adaptive Approach</div>
+                        </div>
+
+                        <div style="text-align: center; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                            <div id="mixedPercent" style="font-size: 32px; font-weight: bold; color: #9b59b6;">0%</div>
+                            <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 8px;">Mixed Approach</div>
+                        </div>
+                    </div>
+                    
+                    <div id="patternAnalysisContent">
+                        <h3 class="pattern-title">
+                            <span class="pattern-icon">📊</span>
+                            Your Leadership Pattern Analysis
+                        </h3>
+                        <div id="patternContent"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="restart()">Start Over</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 'intro';
+        let currentScenario = null;
+        let selectedApproach = null;
+        let patterns = { technical: 0, adaptive: 0, mixed: 0 };
+        let completedScenarios = [];
+        let completedSections = {
+            intro: false,
+            instructions: false,
+            scenarios: false,
+            practice: false
+        };
+
+        const scenarios = {
+            A: {
+                title: "Supply Chain Crisis",
+                description: "You are overseeing a multi-agency field response effort. Your team is responsible for coordinating incoming supplies and field logistics. This morning, a key shipment of medical kits failed to arrive at its destination. Some staff are frustrated, saying protocols weren't followed. Others claim the situation was unpredictable, caused by sudden changes in priorities. You need to respond quickly—but how you choose to lead may impact trust, teamwork, and the next phase of operations.",
+                context: "Multi-agency supply coordination"
+            },
+            B: {
+                title: "Working Group Decline", 
+                description: "You've been coordinating a long-standing cross-agency working group that meets monthly to align strategies across departments. For over a year, participation was strong. Recently, however, attendance has dropped, meetings feel stale, and fewer members are volunteering to take on tasks. Some stakeholders cite workload, others feel the group's purpose has gotten fuzzy. You're starting to wonder: is this initiative still adding value or is it time for a leadership reset? You have the authority to act, but your approach will influence how others perceive the group's relevance and future.",
+                context: "Cross-agency coordination and engagement"
+            },
+            C: {
+                title: "Team Communication Breakdown",
+                description: "Your previously high-performing team has recently experienced significant conflicts over project priorities and resource allocation. What started as healthy debate has escalated into personal tensions. Team members are avoiding direct communication, working in silos, and overall productivity has declined by 30%. The conflicts seem to stem from unclear role boundaries and competing interpretations of organizational priorities. You need to address this quickly before it impacts other departments and client relationships.",
+                context: "Team dynamics and internal conflict"
+            }
+        };
+
+        const approachOptions = {
+            A: [
+                {
+                    type: 'technical',
+                    title: 'Technical Response',
+                    description: 'Investigate the breakdown immediately. Reassign responsibilities if needed. Re-emphasize adherence to standard logistics protocols to prevent future issues.',
+                    pros: ['Quick resolution of immediate problem', 'Clear accountability and process reinforcement', 'Prevents similar future breakdowns', 'Maintains operational efficiency'],
+                    cons: ['May miss underlying systemic issues', 'Could create blame culture', 'Doesn\'t address relationship dynamics', 'Limited learning and adaptation']
+                },
+                {
+                    type: 'mixed',
+                    title: 'Mixed Approach',
+                    description: 'Call a quick debrief. Clarify what went wrong, reinforce key steps from the protocol, but also ask for staff input on what could be adapted moving forward.',
+                    pros: ['Balances immediate fix with learning', 'Includes staff perspectives', 'Builds buy-in for improvements', 'Addresses both process and people issues'],
+                    cons: ['Takes more time than pure technical fix', 'May seem indecisive to some stakeholders', 'Requires skilled facilitation', 'Could delay other priorities']
+                },
+                {
+                    type: 'adaptive',
+                    title: 'Adaptive Leadership Response',
+                    description: 'Step back and gather a cross-functional group. Use the missed delivery as a case study to explore deeper system gaps—such as communication breakdowns, assumptions, or capacity limits.',
+                    pros: ['Addresses root causes, not just symptoms', 'Builds organizational learning capacity', 'Improves long-term system resilience', 'Engages stakeholders in solution development'],
+                    cons: ['Slower resolution of immediate issues', 'Requires significant time investment', 'May seem like avoiding accountability', 'Success depends on group engagement']
+                }
+            ],
+            B: [
+                {
+                    type: 'technical',
+                    title: 'Technical Response',
+                    description: 'Send a reminder email encouraging attendance and outlining the next meeting agenda. Reiterate the group\'s goals and ask for updates on assigned action items.',
+                    pros: ['Quick and straightforward implementation', 'Clarifies expectations and structure', 'Minimal disruption to current operations', 'Maintains established processes'],
+                    cons: ['Doesn\'t address root causes of disengagement', 'May further alienate already disconnected members', 'Treats symptoms rather than underlying issues', 'Could reinforce perception of irrelevance']
+                },
+                {
+                    type: 'mixed',
+                    title: 'Mixed Approach',
+                    description: 'Survey the group anonymously to understand why participation has dropped. Use those insights to refresh agendas and revisit goals at the next meeting.',
+                    pros: ['Gathers stakeholder input efficiently', 'Shows responsiveness to concerns', 'Balances structure with flexibility', 'Maintains group while adapting approach'],
+                    cons: ['Survey fatigue among busy stakeholders', 'May not capture deeper relationship issues', 'Requires follow-through on promises', 'Could raise expectations without resources']
+                },
+                {
+                    type: 'adaptive',
+                    title: 'Adaptive Leadership Response',
+                    description: 'Pause regular meetings. Invite key stakeholders to a facilitated conversation about the group\'s original purpose, current needs, and whether the partnership should evolve, merge, or sunset.',
+                    pros: ['Honest assessment of value and relevance', 'Respects stakeholders\' time and priorities', 'Potential for innovative collaboration models', 'Addresses fundamental purpose questions'],
+                    cons: ['Risk of losing momentum or dissolving group', 'Requires skilled external facilitation', 'May create uncertainty and anxiety', 'Could be seen as admission of failure']
+                }
+            ],
+            C: [
+                {
+                    type: 'technical',
+                    title: 'Technical Response',
+                    description: 'Implement clear role definitions and decision-making protocols. Schedule structured team meetings with defined agendas. Establish escalation procedures for priority conflicts.',
+                    pros: ['Provides immediate clarity and structure', 'Reduces ambiguity causing conflicts', 'Establishes clear processes to follow', 'Can restore productivity quickly'],
+                    cons: ['May suppress underlying relationship issues', 'Could feel controlling to team members', 'Doesn\'t address trust and communication problems', 'May create compliance without commitment']
+                },
+                {
+                    type: 'mixed',
+                    title: 'Mixed Approach',
+                    description: 'Establish clear protocols for decision-making and role boundaries, then facilitate team discussions about communication norms and collaborative work processes.',
+                    pros: ['Combines structure with relationship building', 'Addresses both process and people issues', 'Involves team in solution development', 'Balances efficiency with engagement'],
+                    cons: ['Requires sustained commitment from leader', 'May take longer to see results', 'Needs skilled facilitation of difficult conversations', 'Could revert without ongoing attention']
+                },
+                {
+                    type: 'adaptive',
+                    title: 'Adaptive Leadership Response',
+                    description: 'Create a safe space for team members to explore the underlying tensions, competing values, and different interpretations of organizational priorities. Focus on rebuilding trust and shared understanding.',
+                    pros: ['Addresses root causes of conflict', 'Builds stronger team relationships long-term', 'Develops team\'s conflict resolution skills', 'Creates more resilient collaboration'],
+                    cons: ['Requires significant time and emotional investment', 'May surface difficult interpersonal issues', 'Success depends on team\'s willingness to engage', 'Could temporarily increase rather than reduce tension']
+                }
+            ]
+        };
+
+        function showScreen(screenName) {
+            if (!canAccessScreen(screenName)) {
+                return;
+            }
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.getElementById(screenName + 'Tab').classList.add('active');
+
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenName).classList.add('active');
+
+            currentScreen = screenName;
+            updateProgress();
+        }
+
+        function canAccessScreen(screenName) {
+            switch(screenName) {
+                case 'intro':
+                    return true;
+                case 'instructions':
+                    return completedSections.intro;
+                case 'scenarios':
+                    return completedSections.instructions;
+                case 'practice':
+                    return completedSections.scenarios;
+                case 'assessment':
+                    return completedSections.practice;
+                default:
+                    return false;
+            }
+        }
+
+        function enableTab(tabName) {
+            const tab = document.getElementById(tabName + 'Tab');
+            if (tab) {
+                tab.classList.remove('disabled');
+            }
+        }
+
+        function completeIntro() {
+            completedSections.intro = true;
+            enableTab('instructions');
+            showScreen('instructions');
+        }
+
+        function completeInstructions() {
+            completedSections.instructions = true;
+            enableTab('scenarios');
+            showScreen('scenarios');
+        }
+
+        function selectScenario(scenarioKey) {
+            currentScenario = scenarioKey;
+            selectedApproach = null;
+            
+            const scenario = scenarios[scenarioKey];
+            document.getElementById('scenarioTitle').textContent = `${scenario.title}`;
+            document.getElementById('scenarioDescription').textContent = scenario.description;
+            
+            document.querySelector('.scenario-grid').style.display = 'none';
+            document.getElementById('scenarioInstructions').style.display = 'none';
+            document.getElementById('scenarioDetail').style.display = 'block';
+            
+            showApproachOptions();
+        }
+
+        function showApproachOptions() {
+            document.getElementById('questionTitle').textContent = 'Choose Your Leadership Response';
+            document.getElementById('questionText').textContent = 'Based on this challenge, which leadership approach would you take?';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            const options = approachOptions[currentScenario];
+            
+            options.forEach(option => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option-item';
+                optionDiv.onclick = () => selectApproach(optionDiv, option);
+                
+                const prosHtml = option.pros.map(pro => `<li style="color: rgba(255,255,255,0.8);">${pro}</li>`).join('');
+                const consHtml = option.cons.map(con => `<li style="color: rgba(255,255,255,0.8);">${con}</li>`).join('');
+                
+                optionDiv.innerHTML = `
+                    <div class="option-header">
+                        <div class="option-title">${option.title}</div>
+                        <div class="option-tag ${option.type}">${option.type.charAt(0).toUpperCase() + option.type.slice(1)}</div>
+                    </div>
+                    <div class="option-description">${option.description}</div>
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h5>✓ Advantages</h5>
+                            <ul style="margin: 0; padding-left: 15px; font-size: 12px;">
+                                ${prosHtml}
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h5>✗ Disadvantages</h5>
+                            <ul style="margin: 0; padding-left: 15px; font-size: 12px;">
+                                ${consHtml}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="click-hint">Click to select this approach</div>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            document.getElementById('backSection').style.display = 'none';
+            document.getElementById('showResultsBtn').disabled = true;
+        }
+
+        function selectApproach(element, approach) {
+            document.querySelectorAll('#optionsContainer .option-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            selectedApproach = approach;
+            document.getElementById('showResultsBtn').disabled = false;
+        }
+
+        function showResults() {
+            if (!selectedApproach) return;
+            
+            completedSections.scenarios = true;
+            enableTab('practice');
+            showFeedback();
+        }
+
+        function showFeedback() {
+            showScreen('practice');
+            
+            document.getElementById('completionScenario').textContent = scenarios[currentScenario].title;
+            
+            // Update patterns
+            patterns[selectedApproach.type]++;
+            
+            if (!completedScenarios.includes(currentScenario)) {
+                completedScenarios.push(currentScenario);
+                markScenarioComplete(currentScenario);
+            }
+            
+            // Set recommendation based on selected approach
+            let recommendationIcon = '';
+            let recommendationTitle = '';
+            let recommendationDescription = '';
+            
+            switch(selectedApproach.type) {
+                case 'technical':
+                    recommendationIcon = '🔧';
+                    recommendationTitle = 'Technical Leadership Response';
+                    recommendationDescription = 'You chose a technical approach, focusing on expertise, procedures, and direct problem-solving. This works well when problems are clear and solutions are known.';
+                    break;
+                case 'adaptive':
+                    recommendationIcon = '🌱';
+                    recommendationTitle = 'Adaptive Leadership Response';
+                    recommendationDescription = 'You chose an adaptive approach, emphasizing learning, engagement, and collective problem-solving. This works well for complex challenges requiring behavior change and new understanding.';
+                    break;
+                case 'mixed':
+                    recommendationIcon = '⚖️';
+                    recommendationTitle = 'Mixed Leadership Approach';
+                    recommendationDescription = 'You chose a balanced approach, combining technical expertise with adaptive processes. This works well for challenges that have both clear and complex elements.';
+                    break;
+            }
+            
+            document.getElementById('recommendationIcon').textContent = recommendationIcon;
+            document.getElementById('recommendationTitle').textContent = recommendationTitle;
+            document.getElementById('recommendationDescription').textContent = recommendationDescription;
+            
+            // Show detailed approach information
+            const detailsDiv = document.getElementById('chosenApproachDetails');
+            const prosHtml = selectedApproach.pros.map(pro => `<li>${pro}</li>`).join('');
+            const consHtml = selectedApproach.cons.map(con => `<li>${con}</li>`).join('');
+            
+            detailsDiv.innerHTML = `
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h4 style="color: #ffffff; margin-bottom: 15px;">Your Selected Approach: ${selectedApproach.title}</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 15px;">${selectedApproach.description}</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h5 style="color: #27ae60; margin-bottom: 10px;">✓ Key Advantages</h5>
+                            <ul style="color: rgba(255,255,255,0.8); padding-left: 20px;">
+                                ${prosHtml}
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 style="color: #e74c3c; margin-bottom: 10px;">✗ Potential Challenges</h5>
+                            <ul style="color: rgba(255,255,255,0.8); padding-left: 20px;">
+                                ${consHtml}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Update path container
+            const pathContainer = document.getElementById('pathContainer');
+            pathContainer.innerHTML = `
+                <div class="decision-path">
+                    <p style="color: rgba(255,255,255,0.8); font-size: 16px; line-height: 1.6;">
+                        For the <strong>${scenarios[currentScenario].title}</strong> scenario, you selected a 
+                        <span style="color: #ffffff; font-weight: 600;">${selectedApproach.type.charAt(0).toUpperCase() + selectedApproach.type.slice(1)} Leadership Response</span>.
+                        This approach ${selectedApproach.type === 'technical' ? 'leverages expertise and procedures for quick resolution' : 
+                                       selectedApproach.type === 'adaptive' ? 'engages stakeholders in learning and discovery' : 
+                                       'combines technical solutions with adaptive processes'}.
+                    </p>
+                </div>
+            `;
+
+            updatePatternDisplay();
+        }
+
+        function markScenarioComplete(scenarioKey) {
+            const cards = document.querySelectorAll('.scenario-card');
+            cards.forEach((card, index) => {
+                if ((index === 0 && scenarioKey === 'A') || 
+                    (index === 1 && scenarioKey === 'B') || 
+                    (index === 2 && scenarioKey === 'C')) {
+                    card.classList.add('completed');
+                    card.querySelector('.completed-badge').style.display = 'block';
+                }
+            });
+        }
+
+        function updatePatternDisplay() {
+            const total = patterns.technical + patterns.adaptive + patterns.mixed;
+            if (total === 0) {
+                return;
+            }
+
+            const technicalPercent = Math.round((patterns.technical / total) * 100);
+            const adaptivePercent = Math.round((patterns.adaptive / total) * 100);
+            const mixedPercent = Math.round((patterns.mixed / total) * 100);
+            
+            // Update assessment screen
+            document.getElementById('technicalPercent').textContent = technicalPercent + '%';
+            document.getElementById('adaptivePercent').textContent = adaptivePercent + '%';
+            document.getElementById('mixedPercent').textContent = mixedPercent + '%';
+            
+            let analysis = "";
+            if (technicalPercent > 50) {
+                analysis = "You tend to favor technical approaches that leverage expertise and established procedures. Consider situations where adaptive processes might build more engagement and long-term capability.";
+            } else if (adaptivePercent > 50) {
+                analysis = "You consistently choose adaptive approaches that emphasize learning and stakeholder engagement. Remember that some situations benefit from the speed and clarity of technical solutions.";
+            } else if (mixedPercent > 50) {
+                analysis = "You prefer balanced approaches that combine technical expertise with adaptive processes. This flexibility serves you well in complex organizational environments.";
+            } else {
+                analysis = "You show good variety in your leadership approach selection, adapting to different situational demands. Continue to assess each challenge based on its specific characteristics.";
+            }
+            
+            document.getElementById('patternContent').innerHTML = `
+                <div class="pattern-bars">
+                    <div class="pattern-bar">
+                        <div class="pattern-bar-header">
+                            <span>Technical Approach</span>
+                            <span>${technicalPercent}%</span>
+                        </div>
+                        <div class="pattern-bar-track">
+                            <div class="pattern-bar-fill pattern-technical" style="width: ${technicalPercent}%;"></div>
+                        </div>
+                    </div>
+                    <div class="pattern-bar">
+                        <div class="pattern-bar-header">
+                            <span>Adaptive Approach</span>
+                            <span>${adaptivePercent}%</span>
+                        </div>
+                        <div class="pattern-bar-track">
+                            <div class="pattern-bar-fill pattern-adaptive" style="width: ${adaptivePercent}%;"></div>
+                        </div>
+                    </div>
+                    <div class="pattern-bar">
+                        <div class="pattern-bar-header">
+                            <span>Mixed Approach</span>
+                            <span>${mixedPercent}%</span>
+                        </div>
+                        <div class="pattern-bar-track">
+                            <div class="pattern-bar-fill pattern-mixed" style="width: ${mixedPercent}%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <p style="color: rgba(255,255,255,0.8); line-height: 1.6; margin-top: 20px;">${analysis}</p>
+            `;
+            
+            // Enable assessment tab
+            if (!completedSections.practice) {
+                completedSections.practice = true;
+                enableTab('assessment');
+            }
+        }
+
+        function backToScenarios() {
+            document.querySelector('.scenario-grid').style.display = 'grid';
+            document.getElementById('scenarioInstructions').style.display = 'block';
+            document.getElementById('scenarioDetail').style.display = 'none';
+        }
+
+        function newScenario() {
+            showScreen('scenarios');
+            backToScenarios();
+        }
+
+        function restartScenario() {
+            if (currentScenario) {
+                selectScenario(currentScenario);
+            }
+        }
+
+        function restart() {
+            currentScreen = 'scenarios';
+            currentScenario = null;
+            selectedApproach = null;
+            
+            completedSections.scenarios = false;
+            completedSections.practice = false;
+            
+            document.querySelectorAll('.nav-item').forEach((item, index) => {
+                if (index > 2) {
+                    item.classList.add('disabled');
+                }
+            });
+            
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.classList.remove('completed');
+                card.querySelector('.completed-badge').style.display = 'none';
+            });
+            
+            completedScenarios = [];
+            
+            showScreen('scenarios');
+            backToScenarios();
+        }
+
+        function updateProgress() {
+            let progress = 0;
+            switch(currentScreen) {
+                case 'intro': progress = 5; break;
+                case 'instructions': progress = 10; break;
+                case 'scenarios': progress = 35; break;
+                case 'practice': progress = 70; break;
+                case 'assessment': progress = 100; break;
+            }
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '% Complete';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
